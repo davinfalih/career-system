@@ -1,0 +1,191 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// User model for students
+model User {
+  id              String    @id @default(cuid())
+  email           String    @unique
+  fullName        String
+  password        String
+  role            String    @default("STUDENT")
+  major           String?
+  academicYear    String?
+  gpa             Float?
+  phoneNumber     String?
+  profileImage    String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  
+  // Relations
+  cvs             CV[]
+  skills          Skill[]
+  careerRecommendations CareerRecommendation[]
+  internshipRecommendations InternshipRecommendation[]
+  reports         Report[]
+  analytics       Analytics?
+  
+  @@map("users")
+}
+
+// CV model for uploaded documents
+model CV {
+  id              String    @id @default(cuid())
+  userId          String
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  filePath        String
+  fileName        String
+  uploadedAt      DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  
+  // Extracted data
+  extractedText   String?
+  extractedSkills String? // JSON array
+  
+  @@map("cvs")
+}
+
+// Skills extracted from CV
+model Skill {
+  id              String    @id @default(cuid())
+  userId          String
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  skillName       String
+  proficiencyLevel String // BEGINNER, INTERMEDIATE, ADVANCED, EXPERT
+  category        String   // TECHNICAL, SOFT, LANGUAGE, TOOL
+  yearsExperience Int?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  
+  @@map("skills")
+}
+
+// Career data for recommendations
+model Career {
+  id                  String    @id @default(cuid())
+  title               String    @unique
+  description         String?
+  requiredSkills      String // JSON array of skill requirements
+  averageSalary       Int?
+  growthRate          Float?    // percentage
+  demandLevel         String    // LOW, MEDIUM, HIGH
+  industry            String
+  requiredEducation   String?
+  experienceLevel     String    // ENTRY, MID, SENIOR
+  matchScore          Float     @default(0)
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  
+  recommendations     CareerRecommendation[]
+  
+  @@map("careers")
+}
+
+// Career recommendations for users
+model CareerRecommendation {
+  id                  String    @id @default(cuid())
+  userId              String
+  user                User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  careerId            String
+  career              Career    @relation(fields: [careerId], references: [id])
+  matchPercentage     Float
+  reasoning           String // AI explanation
+  matchedSkills       String // JSON array
+  missingSkills       String // JSON array
+  learningPath        String? // JSON structured learning recommendations
+  createdAt           DateTime  @default(now())
+  
+  @@map("career_recommendations")
+}
+
+// Internship data
+model Internship {
+  id                  String    @id @default(cuid())
+  title               String
+  company             String
+  description         String?
+  requiredSkills      String // JSON array
+  duration            String    // e.g., "3 months", "6 months"
+  stipend             Int?
+  location            String?
+  remote              Boolean   @default(false)
+  type                String    // MANDATORY, ELECTIVE
+  season              String    // SPRING, SUMMER, FALL, WINTER
+  applicationDeadline DateTime?
+  startDate           DateTime?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  
+  recommendations     InternshipRecommendation[]
+  
+  @@map("internships")
+}
+
+// Internship recommendations for users
+model InternshipRecommendation {
+  id                  String    @id @default(cuid())
+  userId              String
+  user                User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  internshipId        String
+  internship          Internship @relation(fields: [internshipId], references: [id])
+  matchPercentage     Float
+  reasoning           String
+  matchedSkills       String // JSON array
+  missingSkills       String // JSON array
+  createdAt           DateTime  @default(now())
+  
+  @@map("internship_recommendations")
+}
+
+// Analytics data
+model Analytics {
+  id                  String    @id @default(cuid())
+  userId              String    @unique
+  user                User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  totalSkills         Int       @default(0)
+  topSkills           String // JSON array
+  careerMatches       Int       @default(0)
+  internshipMatches   Int       @default(0)
+  averageMatchScore   Float     @default(0)
+  lastAnalysisDate    DateTime?
+  reportsGenerated    Int       @default(0)
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  
+  @@map("analytics")
+}
+
+// Reports generated for users
+model Report {
+  id                  String    @id @default(cuid())
+  userId              String
+  user                User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title               String
+  type                String    // CAREER, INTERNSHIP, COMPREHENSIVE
+  content             String // HTML or JSON content
+  pdfPath             String?
+  generatedAt         DateTime  @default(now())
+  createdAt           DateTime  @default(now())
+  
+  @@map("reports")
+}
+
+// Admin logs
+model AdminLog {
+  id                  String    @id @default(cuid())
+  action              String
+  description         String?
+  targetUserId        String?
+  targetTable         String?
+  createdAt           DateTime  @default(now())
+  
+  @@map("admin_logs")
+}

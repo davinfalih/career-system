@@ -1,0 +1,112 @@
+import { CareerService } from './career.service';
+export declare class CareerController {
+    private careerService;
+    constructor(careerService: CareerService);
+    findAll(): Promise<{
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        title: string;
+        description: string | null;
+        requiredSkills: string;
+        averageSalary: number | null;
+        growthRate: number | null;
+        demandLevel: string;
+        industry: string;
+        requiredEducation: string | null;
+        experienceLevel: string;
+        matchScore: number;
+    }[]>;
+    getRecommendations(req: any): Promise<{
+        title: string;
+        description: string;
+        industry: string;
+        avgSalary: number;
+        growthProspect: string;
+        skillCount: any;
+        totalRequiredSkills: any;
+        matchedSkills: any;
+        missingSkills: any;
+        id: string;
+        createdAt: Date;
+        userId: string;
+        careerId: string;
+        matchPercentage: number;
+        reasoning: string;
+        learningPath: string | null;
+        career: import(".prisma/client").Career;
+    }[]>;
+    getTopRecommendations(req: any): Promise<({
+        id: string;
+        createdAt: Date;
+        userId: string;
+        careerId: string;
+        matchPercentage: number;
+        reasoning: string;
+        matchedSkills: string;
+        missingSkills: string;
+        learningPath: string | null;
+    } & {
+        career: import(".prisma/client").Career;
+    })[]>;
+    findById(id: string): Promise<{
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        title: string;
+        description: string | null;
+        requiredSkills: string;
+        averageSalary: number | null;
+        growthRate: number | null;
+        demandLevel: string;
+        industry: string;
+        requiredEducation: string | null;
+        experienceLevel: string;
+        matchScore: number;
+    }>;
+    create(data: any): Promise<{
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        title: string;
+        description: string | null;
+        requiredSkills: string;
+        averageSalary: number | null;
+        growthRate: number | null;
+        demandLevel: string;
+        industry: string;
+        requiredEducation: string | null;
+        experienceLevel: string;
+        matchScore: number;
+    }>;
+    update(id: string, data: any): Promise<{
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        title: string;
+        description: string | null;
+        requiredSkills: string;
+        averageSalary: number | null;
+        growthRate: number | null;
+        demandLevel: string;
+        industry: string;
+        requiredEducation: string | null;
+        experienceLevel: string;
+        matchScore: number;
+    }>;
+    remove(id: string): Promise<{
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        title: string;
+        description: string | null;
+        requiredSkills: string;
+        averageSalary: number | null;
+        growthRate: number | null;
+        demandLevel: string;
+        industry: string;
+        requiredEducation: string | null;
+        experienceLevel: string;
+        matchScore: number;
+    }>;
+}

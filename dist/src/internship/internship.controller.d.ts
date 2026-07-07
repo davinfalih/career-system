@@ -1,0 +1,87 @@
+import { InternshipService } from './internship.service';
+export declare class InternshipController {
+    private internshipService;
+    constructor(internshipService: InternshipService);
+    findAll(): Promise<{
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        title: string;
+        description: string | null;
+        requiredSkills: string;
+        company: string;
+        duration: string;
+        stipend: number | null;
+        location: string | null;
+        remote: boolean;
+        type: string;
+        season: string;
+        applicationDeadline: Date | null;
+        startDate: Date | null;
+    }[]>;
+    getRecommendations(req: any): Promise<{
+        id: string;
+        matchPercentage: number;
+        reasoning: string;
+        title: string;
+        company: string;
+        description: string;
+        location: string;
+        duration: string;
+        stipend: number;
+        type: string;
+        matchedSkills: any;
+        missingSkills: any;
+    }[]>;
+    create(data: any): Promise<{
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        title: string;
+        description: string | null;
+        requiredSkills: string;
+        company: string;
+        duration: string;
+        stipend: number | null;
+        location: string | null;
+        remote: boolean;
+        type: string;
+        season: string;
+        applicationDeadline: Date | null;
+        startDate: Date | null;
+    }>;
+    update(id: string, data: any): Promise<{
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        title: string;
+        description: string | null;
+        requiredSkills: string;
+        company: string;
+        duration: string;
+        stipend: number | null;
+        location: string | null;
+        remote: boolean;
+        type: string;
+        season: string;
+        applicationDeadline: Date | null;
+        startDate: Date | null;
+    }>;
+    remove(id: string): Promise<{
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        title: string;
+        description: string | null;
+        requiredSkills: string;
+        company: string;
+        duration: string;
+        stipend: number | null;
+        location: string | null;
+        remote: boolean;
+        type: string;
+        season: string;
+        applicationDeadline: Date | null;
+        startDate: Date | null;
+    }>;
+}
